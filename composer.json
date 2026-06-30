@@ -1,0 +1,40 @@
+{
+  "name": "routerbase/client",
+  "description": "A small PHP client for the RouterBase OpenAI-compatible API.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://routerbase.com",
+  "keywords": [
+    "routerbase",
+    "openai-compatible",
+    "ai",
+    "llm",
+    "chat-completions"
+  ],
+  "authors": [
+    {
+      "name": "RouterBase contributors"
+    }
+  ],
+  "require": {
+    "php": ">=8.1",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "RouterBase\\": "src/"
+    }
+  },
+  "bin": [
+    "bin/routerbase-chat"
+  ],
+  "scripts": {
+    "test": "php tests/ClientTest.php",
+    "lint": "php -l src/Client.php && php -l src/HttpTransport.php && php -l src/Response.php && php -l src/TransportInterface.php && php -l bin/routerbase-chat && php -l tests/ClientTest.php"
+  },
+  "support": {
+    "issues": "https://github.com/RouterBase/routerbase-php/issues",
+    "source": "https://github.com/RouterBase/routerbase-php",
+    "docs": "https://docs.routerbase.com/"
+  }
+}

@@ -1,0 +1,22 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use RouterBase\Client;
+
+$prompt = trim(implode(' ', array_slice($argv, 1)));
+
+if ($prompt === '') {
+    fwrite(STDERR, "Usage: routerbase-chat \"Write a short RouterBase tagline\"\n");
+    exit(1);
+}
+
+$client = new Client();
+$response = $client->chatCompletion([
+    ['role' => 'user', 'content' => $prompt],
+]);
+
+echo ($response['choices'][0]['message']['content'] ?? '') . PHP_EOL;
